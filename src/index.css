@@ -1,0 +1,308 @@
+@import "tailwindcss";
+
+@theme {
+  /* Microsoft Fluent Design Palette - Light & Professional */
+  --color-primary-50: #eff6fc;
+  --color-primary-100: #deecf9;
+  --color-primary-200: #c7e0f4;
+  --color-primary-300: #71afe5;
+  --color-primary-400: #2b88d8;
+  --color-primary-500: #0078d4;
+  /* Microsoft Blue */
+  --color-primary-600: #005a9e;
+  /* Microsoft Dark Blue */
+  --color-primary-700: #004578;
+  --color-primary-800: #003366;
+  --color-primary-900: #001f3f;
+
+  /* Brand Identity Colors */
+  --color-brand-red: #ef3e36;
+  --color-brand-red-dark: #d32f2f;
+
+  /* Standard Status Colors - Refined for Light Theme */
+  --color-vibrant-pink: #d13438;
+  /* Microsoft Error Red */
+  --color-vibrant-purple: #5c2d91;
+  --color-vibrant-cyan: #0078d4;
+  --color-vibrant-orange: #d83b01;
+  --color-vibrant-emerald: #107c10;
+  /* Microsoft Excel Green */
+
+  /* Neutral Palette - Sharp High Contrast Colors */
+  --color-surface-50: #FDFBF7;
+  /* Creamy Off-White Background */
+  --color-surface-100: #ffffff;
+  /* Pure White */
+  --color-surface-200: #f5f5f5;
+  /* Light Gray Border/Accent */
+  --color-surface-300: #e5e5e5;
+  /* Gray Border */
+  --color-surface-400: #737373;
+  /* Medium Gray - For labels that need to be readable */
+  --color-surface-500: #525252;
+  /* Dark Gray */
+  --color-surface-600: #404040;
+  /* Deeper Gray */
+  --color-surface-700: #262626;
+  /* Near Black */
+  --color-surface-800: #171717;
+  /* Deep Black/Gray */
+  --color-surface-900: #000000;
+  /* Absolute Black - Primary Text */
+
+  --font-family-sans: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-family-mono: 'Cascadia Code', 'JetBrains Mono', monospace;
+
+  --radius-xl: 2px;
+  /* Reduced for sharp Microsoft look */
+  --radius-2xl: 4px;
+
+  --shadow-premium: 0 1.6px 3.6px 0 rgba(0, 0, 0, 0.132), 0 0.3px 0.9px 0 rgba(0, 0, 0, 0.108);
+  --shadow-glow-blue: 0 0 15px rgba(0, 120, 212, 0.1);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-family-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    background-color: var(--color-surface-50);
+    font-size: 85%;
+    /* Scales down all rem units to better fit 1080p resolutions */
+  }
+
+  body {
+    background-color: var(--color-surface-50);
+    color: var(--color-surface-800);
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: normal;
+  }
+
+  /* Custom Cursor - Hide default system cursor on desktop */
+  @media (pointer: fine) {
+    * {
+      cursor: none !important;
+    }
+  }
+
+  /* Sharp Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-surface-50);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-surface-300);
+    border: 2px solid var(--color-surface-50);
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-surface-400);
+  }
+
+  select,
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  textarea {
+    background-color: var(--color-surface-100);
+    border: 1px solid var(--color-surface-400);
+    color: var(--color-surface-800);
+    border-radius: 2px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    transition: border-color 0.1s ease;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--color-primary-500);
+    outline: none;
+    box-shadow: inset 0 0 0 1px var(--color-primary-500);
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(4px);
+    border-bottom: 1px solid var(--color-surface-300);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  }
+
+  .glass-card {
+    background: var(--color-surface-100);
+    border: 1px solid var(--color-surface-300);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: all 0.1s ease;
+  }
+
+  .glass-card:hover {
+    border-color: var(--color-primary-300);
+    box-shadow: 0 2px 8px rgba(0, 120, 212, 0.08);
+  }
+
+  .premium-btn {
+    background: var(--color-primary-500);
+    color: white;
+    font-weight: 600;
+    border-radius: 2px;
+    transition: all 0.1s ease;
+    border: none;
+  }
+
+  .premium-btn:hover {
+    background: var(--color-primary-600);
+    box-shadow: 0 4px 8px rgba(0, 120, 212, 0.2);
+  }
+
+  .premium-btn:active {
+    transform: scale(0.98);
+  }
+
+  .badge {
+    padding: 0.2rem 0.6rem;
+    font-size: 10px;
+    font-weight: 900;
+    border-radius: 2px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-style: italic;
+    border-width: 1px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+  }
+
+
+  .status-applied {
+    @apply bg-surface-300 text-surface-700 border-surface-400;
+  }
+
+  .status-approved {
+    @apply bg-primary-100 text-primary-700 border-primary-200;
+  }
+
+  .status-queue_assigned {
+    @apply bg-primary-700 text-white border-primary-800;
+  }
+
+  .status-passed {
+    @apply bg-vibrant-emerald/10 text-vibrant-emerald border-vibrant-emerald/20;
+  }
+
+  .status-failed {
+    @apply bg-vibrant-pink/10 text-vibrant-pink border-vibrant-pink/20;
+  }
+
+  .status-hired {
+    @apply bg-vibrant-orange/10 text-vibrant-orange border-vibrant-orange/20;
+  }
+
+  .badge.status-interview_in_progress {
+    @apply bg-primary-500 text-white border-primary-600;
+    animation: pulse-fluent 2s ease-in-out infinite;
+  }
+
+  /* Extended status colors for full coverage */
+  .status-conditional {
+    @apply bg-vibrant-orange/10 text-vibrant-orange border-vibrant-orange/20;
+  }
+
+  .status-waitlisted {
+    @apply bg-vibrant-purple/12 text-vibrant-purple border-vibrant-purple/20;
+  }
+
+  .status-withdrawn {
+    @apply bg-surface-300 text-surface-600 border-surface-400;
+  }
+
+  .status-not_eligible_for_rehire {
+    @apply bg-brand-red/10 text-brand-red border-brand-red/20;
+  }
+
+  .status-final_interview_scheduled {
+    @apply bg-primary-100 text-primary-700 border-primary-200;
+  }
+
+  .status-rejected {
+    @apply bg-brand-red/10 text-brand-red-dark border-brand-red/20;
+  }
+
+  .status-promotion {
+    @apply bg-vibrant-emerald/10 text-vibrant-emerald border-vibrant-emerald/20;
+  }
+
+  .status-lateral_transfer {
+    @apply bg-primary-50 text-primary-700 border-primary-200;
+  }
+
+  @keyframes pulse-fluent {
+
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.85;
+    }
+  }
+
+  .glass-light {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-glow {
+
+    0%,
+    100% {
+      opacity: 1;
+      box-shadow: 0 0 15px rgba(239, 62, 54, 0.1);
+    }
+
+    50% {
+      opacity: 0.8;
+      box-shadow: 0 0 25px rgba(239, 62, 54, 0.3);
+    }
+  }
+
+  /* Brand gradient utility for headers or hero sections */
+  .brand-gradient {
+    background-image: linear-gradient(135deg, var(--color-primary-500) 0%, var(--color-primary-700) 40%, var(--color-vibrant-purple) 100%);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

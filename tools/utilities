@@ -1,0 +1,22 @@
+[
+    {
+        "origin": [
+            "http://localhost:5173",
+            "http://localhost:4173",
+            "https://projectc-4fea4.web.app",
+            "https://projectc-4fea4.firebaseapp.com"
+        ],
+        "method": [
+            "GET",
+            "POST",
+            "PUT",
+            "DELETE",
+            "HEAD"
+        ],
+        "responseHeader": [
+            "Content-Type",
+            "Authorization"
+        ],
+        "maxAgeSeconds": 3600
+    }
+]

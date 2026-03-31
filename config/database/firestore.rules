@@ -1,0 +1,78 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper: check if the requesting user has a specific role
+    function getUserRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isAdmin() {
+      return request.auth != null && getUserRole() == 'admin';
+    }
+
+    function isRecruiterOrAdmin() {
+      return request.auth != null && getUserRole() in ['recruiter', 'admin'];
+    }
+
+    // Users: authenticated users can read/write their own profile
+    // Recruiters and admins can read all users; admins can write (manage) all users
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read: if isRecruiterOrAdmin();
+      allow write: if isAdmin();
+    }
+
+    // Applications: authenticated users can create their own and read their own; recruiters/admins can manage all
+    match /applications/{applicationId} {
+      allow create: if request.auth != null && request.resource.data.applicant_id == request.auth.uid;
+      allow read: if request.auth != null && (resource.data.applicant_id == request.auth.uid || isRecruiterOrAdmin());
+      allow update, delete: if isRecruiterOrAdmin();
+    }
+
+    // Positions: anyone authenticated can read; recruiters/admins can write
+    match /positions/{positionId} {
+      allow read: if request.auth != null;
+      allow write: if isRecruiterOrAdmin();
+    }
+
+    // Notifications: users can read/update their own; admins can read/write all; anyone authenticated can create (for recruiter alerts)
+    match /notifications/{notifId} {
+      allow read, update, delete: if request.auth != null && resource.data.user_id == request.auth.uid;
+      allow read, write: if isAdmin();
+      allow create: if request.auth != null;
+    }
+
+    // Status history: recruiters/admins can write; users can read their own history
+    match /statusHistory/{histId} {
+      allow read: if request.auth != null && (get(/databases/$(database)/documents/applications/$(resource.data.application_id)).data.applicant_id == request.auth.uid || isRecruiterOrAdmin());
+      allow write: if isRecruiterOrAdmin();
+    }
+
+    // Queue: all authenticated users can read; only recruiters/admins can manage
+    match /queue/{queueId} {
+      allow read: if request.auth != null;
+      allow create, update, delete: if isRecruiterOrAdmin();
+    }
+
+    // Rooms: all authenticated users can read; recruiters/admins/interviewers can write
+    match /rooms/{roomId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null &&
+        getUserRole() in ['recruiter', 'admin'];
+    }
+
+    // Audit logs: anyone authenticated can create; recruiters/admins can read
+    match /auditLogs/{logId} {
+      allow create: if request.auth != null;
+      allow read: if isRecruiterOrAdmin();
+    }
+
+    // Questions (Interview Bank): all authenticated can read; recruiters/admins can write
+    match /questions/{questionId} {
+      allow read: if request.auth != null;
+      allow write: if isRecruiterOrAdmin();
+    }
+  }
+}
